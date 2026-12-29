@@ -1,5 +1,7 @@
 # Quy tắc tổ chức code — Front-end
 
+**Đầu mỗi phiên, đọc backend/docs/tien-do.md (nằm ở repo backend, cạnh thư mục này: `../backend/docs/tien-do.md`).**
+
 ## Lệnh
 
 `npm run dev`, `npm run build`, `npm run lint`, `npm run format`
