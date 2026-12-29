@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { errorMessage } from '@/api/http'
 import { ROLES } from '@/config/roles'
 import { useAuthStore } from '@/stores/auth'
 import AuthLayout from '@/layouts/AuthLayout.vue'
@@ -56,8 +57,9 @@ router.beforeEach(async (to) => {
   if (auth.token && !auth.user) {
     try {
       await auth.fetchMe()
-    } catch {
-      // 401 đã được interceptor xóa token; lỗi mạng thì giữ token để thử lại sau
+    } catch (error) {
+      // 401 đã được interceptor xóa token; lỗi khác thì giữ token và báo lý do
+      if (error.response?.status !== 401) auth.notice = errorMessage(error)
     }
   }
 

@@ -39,6 +39,9 @@ async function submit(event) {
 <template>
   <PageHeader title="Đăng nhập" />
   <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
+  <v-alert v-else-if="auth.notice" type="warning" variant="tonal" class="mb-4">
+    {{ auth.notice }}
+  </v-alert>
   <v-form @submit.prevent="submit">
     <v-text-field
       v-model="username"

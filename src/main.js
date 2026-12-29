@@ -9,6 +9,7 @@ import App from './App.vue'
 import router from './router'
 import { setupInterceptors } from './api/http'
 import { useAuthStore } from './stores/auth'
+import { syncAuthAcrossTabs } from './stores/authSync'
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -27,5 +28,6 @@ setupInterceptors({
 })
 
 app.use(router)
+syncAuthAcrossTabs(pinia, router)
 app.use(createVuetify({ icons: { defaultSet: 'mdi', aliases, sets: { mdi } } }))
 app.mount('#app')
