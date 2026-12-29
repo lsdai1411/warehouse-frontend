@@ -13,6 +13,15 @@
 - `components/` thành phần dùng lại.
 - `config/` hằng số: biến môi trường, vai trò, menu.
 
+## Tên file
+
+- Component và layout: PascalCase (`PageHeader.vue`, `MainLayout.vue`); màn hình thêm hậu tố `View`.
+- File JavaScript: camelCase (`authSync.js`); file trong `api/` và `stores/` đặt theo nhóm nghiệp vụ.
+
+## Tồn kho
+
+Tồn kho chỉ đổi qua phiếu. Không làm màn hình sửa trực tiếp số tồn; bản đầu chưa có hủy phiếu.
+
 ## Quy tắc
 
 - JavaScript, `<script setup>`. Import bằng alias `@/`.
@@ -21,11 +30,12 @@
   và `roles` ở `config/menu.js`. Back-end vẫn là nơi kiểm tra quyền thật.
 - Lỗi API hiển thị bằng `errorMessage(error)`.
 - Giao diện viết bằng tiếng Việt.
+- ESLint chặn import `axios` ngoài `api/` và file dài quá 200 dòng.
 - Trước khi commit: `npm run lint && npm run build`.
 
 ## Quy trình Git
 
-- Mỗi chức năng làm trên nhánh `feature/<tên>` tách từ `develop`.
+- Làm việc trên nhánh `lesydai` (chưa có thì tạo từ `develop`).
 - Chạy thử đạt mới gộp vào `develop`.
 - Chỉ gộp vào `main` khi người dùng yêu cầu.
 - Không force push.
