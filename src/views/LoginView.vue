@@ -1,0 +1,58 @@
+<script setup>
+import { ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { errorMessage } from '@/api/http'
+import PageHeader from '@/components/PageHeader.vue'
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
+const route = useRoute()
+const router = useRouter()
+
+const username = ref('')
+const password = ref('')
+const loading = ref(false)
+const error = ref('')
+
+const required = (value) => !!value || 'Không được để trống'
+
+async function submit(event) {
+  const { valid } = await event
+  if (!valid) return
+
+  loading.value = true
+  error.value = ''
+  try {
+    await auth.login(username.value.trim(), password.value)
+    await router.push(route.query.redirect || { name: 'home' })
+  } catch (err) {
+    error.value = errorMessage(err)
+  } finally {
+    loading.value = false
+  }
+}
+</script>
+
+<template>
+  <PageHeader title="Đăng nhập" />
+  <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
+  <v-form @submit.prevent="submit">
+    <v-text-field
+      v-model="username"
+      label="Tên đăng nhập"
+      autocomplete="username"
+      :rules="[required]"
+    />
+    <v-text-field
+      v-model="password"
+      label="Mật khẩu"
+      type="password"
+      autocomplete="current-password"
+      :rules="[required]"
+    />
+    <v-btn type="submit" color="primary" block :loading="loading">Đăng nhập</v-btn>
+  </v-form>
+  <p class="mt-4 text-center">
+    Chưa có tài khoản? <router-link :to="{ name: 'register' }">Đăng ký</router-link>
+  </p>
+</template>

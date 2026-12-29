@@ -1,0 +1,31 @@
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import { createVuetify } from 'vuetify'
+import { aliases, mdi } from 'vuetify/iconsets/mdi'
+import '@mdi/font/css/materialdesignicons.css'
+import 'vuetify/styles'
+
+import App from './App.vue'
+import router from './router'
+import { setupInterceptors } from './api/http'
+import { useAuthStore } from './stores/auth'
+
+const app = createApp(App)
+const pinia = createPinia()
+app.use(pinia)
+
+const auth = useAuthStore(pinia)
+setupInterceptors({
+  getToken: () => auth.token,
+  onUnauthorized: () => {
+    auth.logout()
+    const current = router.currentRoute.value
+    if (current.name && !current.meta.public) {
+      router.push({ name: 'login', query: { redirect: current.fullPath } })
+    }
+  },
+})
+
+app.use(router)
+app.use(createVuetify({ icons: { defaultSet: 'mdi', aliases, sets: { mdi } } }))
+app.mount('#app')

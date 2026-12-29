@@ -1,0 +1,13 @@
+# Node
+node_modules/
+dist/
+npm-debug.log*
+.eslintcache
+
+# Biến môi trường
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
