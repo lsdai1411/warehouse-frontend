@@ -4,16 +4,17 @@ import { useAuthStore } from '@/stores/auth'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import MainLayout from '@/layouts/MainLayout.vue'
 
+// Chỉ MainLayout được dùng path '/', nếu không '/' sẽ khớp vào layout không có trang con
+const authPage = (name, view) => ({
+  path: `/${name}`,
+  component: AuthLayout,
+  meta: { public: true },
+  children: [{ path: '', name, component: view }],
+})
+
 const routes = [
-  {
-    path: '/',
-    component: AuthLayout,
-    meta: { public: true },
-    children: [
-      { path: 'login', name: 'login', component: () => import('@/views/LoginView.vue') },
-      { path: 'register', name: 'register', component: () => import('@/views/RegisterView.vue') },
-    ],
-  },
+  authPage('login', () => import('@/views/LoginView.vue')),
+  authPage('register', () => import('@/views/RegisterView.vue')),
   {
     path: '/',
     component: MainLayout,
