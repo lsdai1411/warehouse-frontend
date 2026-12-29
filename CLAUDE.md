@@ -22,3 +22,10 @@
 - Lỗi API hiển thị bằng `errorMessage(error)`.
 - Giao diện viết bằng tiếng Việt.
 - Trước khi commit: `npm run lint && npm run build`.
+
+## Quy trình Git
+
+- Mỗi chức năng làm trên nhánh `feature/<tên>` tách từ `develop`.
+- Chạy thử đạt mới gộp vào `develop`.
+- Chỉ gộp vào `main` khi người dùng yêu cầu.
+- Không force push.
