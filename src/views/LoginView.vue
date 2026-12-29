@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { errorMessage } from '@/api/http'
+import { errorMessage, fieldErrors } from '@/api/http'
 import PageHeader from '@/components/PageHeader.vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -13,6 +13,7 @@ const username = ref('')
 const password = ref('')
 const loading = ref(false)
 const error = ref('')
+const serverErrors = ref({})
 
 const required = (value) => !!value || 'Không được để trống'
 
@@ -22,11 +23,13 @@ async function submit(event) {
 
   loading.value = true
   error.value = ''
+  serverErrors.value = {}
   try {
     await auth.login(username.value.trim(), password.value)
     await router.push(route.query.redirect || { name: 'home' })
   } catch (err) {
     error.value = errorMessage(err)
+    serverErrors.value = fieldErrors(err)
   } finally {
     loading.value = false
   }
@@ -42,6 +45,8 @@ async function submit(event) {
       label="Tên đăng nhập"
       autocomplete="username"
       :rules="[required]"
+      :error-messages="serverErrors.username"
+      @update:model-value="delete serverErrors.username"
     />
     <v-text-field
       v-model="password"
@@ -49,6 +54,8 @@ async function submit(event) {
       type="password"
       autocomplete="current-password"
       :rules="[required]"
+      :error-messages="serverErrors.password"
+      @update:model-value="delete serverErrors.password"
     />
     <v-btn type="submit" color="primary" block :loading="loading">Đăng nhập</v-btn>
   </v-form>

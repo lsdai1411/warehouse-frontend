@@ -27,3 +27,8 @@ export function errorMessage(error) {
   if (!error.response) return 'Không kết nối được máy chủ.'
   return error.response.data?.detail || 'Đã có lỗi xảy ra, vui lòng thử lại.'
 }
+
+// Lỗi 400 theo từng trường: { username: ['...'], password: ['...'] }
+export function fieldErrors(error) {
+  return error.response?.data?.errors ?? {}
+}
