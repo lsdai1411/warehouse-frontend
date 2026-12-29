@@ -4,7 +4,7 @@ Vue 3, Vite, Vuetify 3, Pinia, Vue Router, Axios (JavaScript).
 
 ## Yêu cầu
 
-Node.js 22.12 trở lên. Back-end chạy ở http://localhost:5080 (xem README của `backend/`).
+Node.js 22.18+ hoặc 24 trở lên. Back-end chạy ở http://localhost:5080 (xem README của `backend/`).
 
 ## Chạy
 
