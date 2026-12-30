@@ -18,13 +18,14 @@ const serverErrors = ref({})
 const required = (value) => !!value || 'Không được để trống'
 
 async function submit(event) {
-  const { valid } = await event
-  if (!valid) return
-
+  // Enter vẫn gửi được form khi nút đang xoay, nên phải tự chặn
+  if (loading.value) return
   loading.value = true
   error.value = ''
   serverErrors.value = {}
   try {
+    const { valid } = await event
+    if (!valid) return
     await auth.login(username.value.trim(), password.value)
     await router.push(route.query.redirect || { name: 'home' })
   } catch (err) {
@@ -39,6 +40,9 @@ async function submit(event) {
 <template>
   <PageHeader title="Đăng nhập" />
   <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
+  <v-alert v-else-if="route.query.registered" type="success" variant="tonal" class="mb-4">
+    Đăng ký thành công. Tài khoản đang chờ quản trị viên kích hoạt.
+  </v-alert>
   <v-alert v-else-if="auth.notice" type="warning" variant="tonal" class="mb-4">
     {{ auth.notice }}
   </v-alert>

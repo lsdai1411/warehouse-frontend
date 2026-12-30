@@ -27,5 +27,5 @@ Cổng 5173 là cố định vì back-end chỉ cho phép CORS từ địa chỉ
 
 ## Trạng thái
 
-Đăng nhập, đăng xuất, chặn trang và menu theo vai trò đã chạy.
-Đăng ký, Trang chủ, Hàng hóa, Lập phiếu, Chi tiết phiếu, Thống kê, Tài khoản mới có tiêu đề.
+Đăng ký, đăng nhập, đăng xuất, chặn trang và menu theo vai trò đã chạy.
+Trang chủ, Hàng hóa, Lập phiếu, Chi tiết phiếu, Thống kê, Tài khoản mới có tiêu đề.
