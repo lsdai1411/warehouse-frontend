@@ -6,6 +6,7 @@ import '@mdi/font/css/materialdesignicons.css'
 import 'vuetify/styles'
 
 import App from './App.vue'
+import { savedTheme, themes } from './config/theme'
 import router from './router'
 import { setupInterceptors } from './api/http'
 import { useAuthStore } from './stores/auth'
@@ -29,5 +30,11 @@ setupInterceptors({
 
 app.use(router)
 syncAuthAcrossTabs(pinia, router)
-app.use(createVuetify({ icons: { defaultSet: 'mdi', aliases, sets: { mdi } } }))
+app.use(
+  createVuetify({
+    icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
+    theme: { defaultTheme: savedTheme(), themes },
+    defaults: { VTextField: { variant: 'outlined' }, VSelect: { variant: 'outlined' } },
+  }),
+)
 app.mount('#app')
